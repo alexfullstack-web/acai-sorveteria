@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Açaí Sorveteria — Monte seu açaí e peça pelo WhatsApp</title>
+    <meta name="description" content="Açaí cremoso, sorvetes, milk-shakes e picolés. Monte seu açaí do seu jeito, veja o preço na hora e finalize o pedido pelo WhatsApp." />
+    <meta name="theme-color" content="#2a0740" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Açaí Sorveteria — Sabor que Refresca!" />
+    <meta property="og:description" content="Monte seu açaí, escolha sorvetes e milk-shakes e peça pelo WhatsApp." />
+    <meta property="og:image" content="img/fotos/banner.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" as="image" href="img/brand/logo-sm.webp" type="image/webp" />
+    <link rel="preload" as="image" href="img/produtos/copo-acai-logo.webp" type="image/webp" />
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "IceCreamShop", "name": "Açaí Sorveteria", "servesCuisine": ["Açaí", "Sorvete", "Milk-shake"], "image": "img/fotos/banner.webp" }
+    </script>
+    <style>
+      /* Loading inicial — CSS puro com o logotipo e fotografias reais; aparece antes do JavaScript */
+      #boot { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #6a1f9a 0%, #2a0740 55%, #12021c 100%); color: #fff; font-family: system-ui, sans-serif; transition: opacity .7s ease, visibility .7s, transform .7s ease; }
+      #boot.done { opacity: 0; visibility: hidden; transform: scale(1.04); }
+      .boot-inner { display: grid; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
+      .boot-photos { position: relative; width: 230px; height: 200px; }
+      .boot-photos img { position: absolute; bottom: 0; height: 190px; width: auto; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); opacity: 0; animation: bootIn .9s cubic-bezier(.22,1,.36,1) forwards, bootFloat 4s ease-in-out 1s infinite; }
+      .boot-photos .bp1 { left: 18px; animation-delay: .05s, 1s; }
+      .boot-photos .bp2 { right: 6px; height: 170px; animation-delay: .25s, 1.6s; }
+      .boot-photos .bf { height: 46px; bottom: auto; top: 10px; left: -14px; animation-delay: .5s, 1.2s; }
+      .boot-photos .bf2 { height: 38px; bottom: auto; top: 30px; left: auto; right: -18px; animation-delay: .65s, 2s; }
+      .boot-logo { width: 220px; height: auto; margin-top: -26px; position: relative; filter: drop-shadow(0 8px 18px rgba(0,0,0,.5)); opacity: 0; animation: bootIn .8s .4s cubic-bezier(.22,1,.36,1) forwards; }
+      .boot-bar { width: min(260px, 70vw); height: 8px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; position: relative; }
+      .boot-bar i { display: block; height: 100%; width: 8%; border-radius: inherit; background: linear-gradient(90deg, #ffcc1a, #ff70a6, #b15cff); transition: width .35s ease; position: relative; overflow: hidden; }
+      .boot-bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); transform: translateX(-100%); animation: bootShine 1.3s linear infinite; }
+      .boot-msg { font-size: 15px; opacity: .85; }
+      @keyframes bootIn { from { opacity: 0; transform: translateY(24px) scale(.92); } to { opacity: 1; transform: none; } }
+      @keyframes bootFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+      @keyframes bootShine { to { transform: translateX(100%); } }
+      @media (prefers-reduced-motion: reduce) { .boot-photos img, .boot-logo { animation: none; opacity: 1; } .boot-bar i::after { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-inner">
+        <div class="boot-photos" aria-hidden="true">
+          <img class="bp1" src="img/produtos/copo-acai-logo-sm.webp" alt="" />
+          <img class="bp2" src="img/produtos/casquinha-tripla-sm.webp" alt="" />
+          <img class="bf" src="img/frutas/morango.webp" alt="" />
+          <img class="bf2" src="img/frutas/framboesa.webp" alt="" />
+        </div>
+        <img class="boot-logo" src="img/brand/logo-sm.webp" alt="Açaí Sorveteria" width="360" height="167" />
+        <div class="boot-bar"><i id="boot-progress"></i></div>
+        <p class="boot-msg">Preparando uma experiência deliciosa...</p>
+      </div>
+    </div>
+    <noscript>Ative o JavaScript para montar seu açaí e fazer pedidos.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
